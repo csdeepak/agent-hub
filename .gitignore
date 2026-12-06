@@ -1,0 +1,9 @@
+# Runtime state: the hub database, run logs, backups and the agents' work folders
+data/
+work/
+
+# Test output
+test/results/
+
+node_modules/
+*.log
