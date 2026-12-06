@@ -1,0 +1,28 @@
+{
+  "port": 4317,
+  "roots": ["work"],
+  "limits": {
+    "perTaskRuns": 4,
+    "perTaskMessages": 8,
+    "maxChildren": 8,
+    "maxDepth": 3,
+    "runTimeoutMin": 20,
+    "maxAttempts": 3,
+    "totalConcurrency": 4
+  },
+  "agents": {
+    "claude": {
+      "kind": "claude",
+      "concurrency": 2,
+      "runsPerHour": 10,
+      "permissionMode": "dontAsk",
+      "allowedTools": ["Read", "Write", "Edit", "Glob", "Grep", "Bash(ffmpeg:*)", "Bash(ffprobe:*)", "Bash(mkdir:*)", "Bash(ls:*)"]
+    },
+    "codex": {
+      "kind": "codex",
+      "command": "codex-app",
+      "concurrency": 2,
+      "runsPerHour": 10
+    }
+  }
+}
