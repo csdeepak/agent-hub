@@ -160,6 +160,32 @@ T('FT-08', 'approval granted: agent resumes and finishes', async (t) => {
   t.eq((await h.api('POST', `/api/task/${p.id}/approve`, {})).status, 200, 'approve');
   const d = await h.status(p.id, 'done'); t.ok(/Posted/.test(d.result), d.result);
 });
+T('FT-08b', 'approve all: approves only what the user saw, skips the rest', async (t) => {
+  const h = await t.hub().start();
+  const [a, b, c] = [1, 2, 3].map((i) => h.add({ title: `Post ${i}`, scenario: 'approve' }));
+  for (const x of [a, b, c]) await h.status(x.id, 'awaiting_approval');
+  const seen = (await h.api('GET', '/api/state')).data.tasks;
+  const reason = (id) => seen.find((x) => x.id === id).status_reason;
+  t.ok(reason(a.id), 'approval text shown');
+  const r = await h.api('POST', '/api/tasks/approve', { items: [
+    { id: a.id, reason: reason(a.id) },
+    { id: b.id, reason: 'something the user never saw' },
+    { id: c.id, reason: reason(c.id) },
+    { id: c.id, reason: reason(c.id) },
+    { id: 999, reason: 'x' },
+    { id: b.id },
+  ] });
+  t.eq(r.status, 200, 'bulk approve');
+  t.eq(JSON.stringify(r.data.approved), JSON.stringify([a.id, c.id]), 'approved exactly the matching ones');
+  t.eq(r.data.skipped.length, 4, `skipped: ${JSON.stringify(r.data.skipped)}`);
+  t.ok(/changed since you looked/.test(r.data.skipped[0].reason), 'changed text refused');
+  t.eq(h.task(b.id).status, 'awaiting_approval', 'b still waits for the user');
+  for (const x of [a, c]) { const d = await h.status(x.id, 'done'); t.ok(/Posted/.test(d.result), d.result); }
+  t.eq((await h.api('POST', '/api/tasks/approve', { items: [] })).status, 409, 'empty list refused');
+  const noHdr = await fetch(`http://127.0.0.1:${h.port}/api/tasks/approve`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: [{ id: b.id, reason: reason(b.id) }] }) });
+  t.eq(noHdr.status, 403, 'header-less bulk approve refused');
+  t.eq(h.task(b.id).status, 'awaiting_approval', 'b untouched');
+});
 T('FT-09', 'approval rejected: agent ends without acting', async (t) => {
   const h = await t.hub().start();
   const p = h.add({ title: 'Post it', scenario: 'approve' });
