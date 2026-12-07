@@ -42,7 +42,7 @@ Other commands: `hub list`, `hub show <id>`, `hub tail <id> --follow`, `hub say 
 ## Safety and limits
 
 - The page and API listen on `127.0.0.1` only, check the Host and Origin headers, and require a custom header on every write.
-- Sandbox-off flags (`--dangerously-*`, `bypassPermissions`, `danger-full-access`) are refused in the config and at launch. Codex runs with `workspace-write` in the task's folder; Claude runs with `dontAsk` and the tool allow-list in `hub.config.json`.
+- Sandbox-off flags (`--dangerously-*`, `bypassPermissions`, `danger-full-access`) are refused in the config and at launch. Codex runs with `workspace-write` in the task's folder; Claude runs with `dontAsk` and the tool allow-list in `hub.config.json`. Codex pre-approves only the hub's own six tools (`default_tools_approval_mode = "approve"` on the `hub` server), because `codex exec` otherwise rejects every MCP call; its shell commands stay in the sandbox.
 - An agent's identity comes from its run (a secret per run), never from what it claims. Agents cannot approve: there is no approval tool, and the `hub` CLI refuses user commands from agent runs.
 - Limits (in `hub.config.json`, applied live): 4 runs and 8 agent messages per task, 8 subtasks and 3 levels deep, 20-minute run timeout, 10 runs per agent per hour, 6-KB prompts, 300-word summaries passed downstream.
 - A usage limit pauses only that agent, until the reset time it reports. A sign-in or billing error pauses that agent until you unpause it. Neither causes a retry storm.
