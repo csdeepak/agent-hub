@@ -536,6 +536,8 @@ T('ST-12', 'process churn leaves nothing behind', async (t) => {
   const h = await t.hub({ agents: fakeAgents({ claude: { concurrency: 3 }, codex: { concurrency: 3 } }) }).start({ tick: 250 });
   const ids = []; for (let i = 0; i < N(100, 5000); i++) ids.push(h.add({ assignee: i % 2 ? 'codex' : 'claude', scenario: 'ok:20' }).id);
   for (const id of ids) await h.status(id, 'done', 600000);
+  // A task is done when the agent's final update lands; its run (and mcp.json) ends when the process exits just after.
+  await h.until(() => !h.store.activeRuns().length, 60000, 'last runs to exit');
   const left = fs.readdirSync(path.join(h.data, 'runs')).filter((d) => fs.existsSync(path.join(h.data, 'runs', d, 'mcp.json')));
   t.eq(left.length, 0, 'mcp.json files with tokens left behind');
 });
@@ -551,7 +553,19 @@ T('XT-01', 'hub hard-killed repeatedly during a graph', async (t) => {
     await h.start({ tick: 250 });
   }
   for (const id of ids) await h.status(id, 'done', 600000);
+  await h.until(() => !h.store.activeRuns().length, 60000, 'last runs to exit');
+  const left = fs.readdirSync(path.join(h.data, 'runs')).filter((d) => fs.existsSync(path.join(h.data, 'runs', d, 'mcp.json')));
+  t.eq(left.length, 0, `mcp.json files with tokens left behind after the hard kills (runs ${left.join(', ')})`);
 }, { skip: ['INV-12'] });
+T('XT-01b', 'token files left by a crash are removed when the hub starts', async (t) => {
+  const h = t.hub();
+  const runDir = (id) => path.join(h.data, 'runs', String(id));
+  for (const id of [7, 8]) { fs.mkdirSync(runDir(id), { recursive: true }); fs.writeFileSync(path.join(runDir(id), 'mcp.json'), '{"mcpServers":{}}'); fs.writeFileSync(path.join(runDir(id), 'stderr.txt'), 'kept'); }
+  await h.start();
+  await h.until(() => [7, 8].every((id) => !fs.existsSync(path.join(runDir(id), 'mcp.json'))), 10000, 'leftover mcp.json removed');
+  t.ok(fs.existsSync(path.join(runDir(7), 'stderr.txt')), 'other run files must be kept');
+  await h.until(() => /removed 2 leftover/.test(h.output), 5000, 'sweep logged');
+});
 T('XT-02', 'agent killed mid-run is retried', async (t) => {
   const h = await t.hub().start();
   const a = h.add({ scenario: 'slow:4000' });
