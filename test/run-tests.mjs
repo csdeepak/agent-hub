@@ -764,6 +764,8 @@ T('SEC-04', 'page shows text, never runs it', async (t) => {
   for (const bad of ['innerHTML', 'outerHTML', 'insertAdjacentHTML', 'document.write', 'eval(', 'new Function']) t.ok(!js.includes(bad), `app.js uses ${bad}`);
   const h = await t.hub().start();
   const r = await fetch(`http://127.0.0.1:${h.port}/`); t.ok(/default-src 'self'/.test(r.headers.get('content-security-policy') || ''), 'no CSP');
+  const html = await r.text(); t.ok(html.startsWith('<!DOCTYPE html>') && /text\/html/.test(r.headers.get('content-type') || ''), `page is not served as HTML: ${html.slice(0, 40)}`);
+  const app = await fetch(`http://127.0.0.1:${h.port}/app.js`); t.eq(await app.text(), js, 'app.js served as is');
   const a = await h.api('POST', '/api/tasks', { title: '<img src=x onerror=alert(1)> <script>alert(2)</script> javascript:alert(3)', assignee: 'user' });
   t.eq(a.status, 200, 'create');
 });
