@@ -20,7 +20,7 @@ Give it work from the page, or from another terminal:
 .\hub add "Draft the LinkedIn post" --to claude --after 2 --approval
 ```
 
-Task 2 starts by itself when task 1 is done; task 3 stops at **awaiting approval** before anything is posted. Approve or reject on the page or with `hub approve 3` / `hub reject 3 "reason"`.
+Task 2 starts by itself when task 1 is done; task 3 stops at **awaiting approval** before anything is posted. Approve or reject on the page or with `hub approve 3` / `hub reject 3 "reason"`. When two or more approvals are waiting, **Approve all** on the page approves them in one click, after a confirmation that lists them. It approves only the approvals you were shown: any task whose request changed since the page loaded is skipped and left waiting.
 
 Other commands: `hub list`, `hub show <id>`, `hub tail <id> --follow`, `hub say <id> "more detail"`, `hub done <id> "answer"` (answer a question an agent asked you), `hub cancel | retry | reassign`, `hub pause | resume`, `hub status`, `hub stop`, `hub install-startup`.
 

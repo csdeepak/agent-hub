@@ -63,10 +63,22 @@ function renderAssignees() {
   sel.append(h('option', { value: 'user' }, 'me (user)'));
 }
 
+/** Approve every approval shown, each only if it still asks for exactly the text on screen. */
+async function approveAll(list) {
+  if (!confirm(`Approve all ${list.length} waiting tasks?\n\n${list.map((t) => `#${t.id} ${t.title}`).join('\n')}`)) return;
+  try {
+    const r = await api('POST', '/api/tasks/approve', { items: list.map((t) => ({ id: t.id, reason: t.status_reason || '' })) });
+    toast(`approved ${r.approved.length}${r.skipped.length ? `; skipped ${r.skipped.map((s) => `#${s.id} (${s.reason})`).join(', ')}` : ''}`);
+  } catch (e) { toast(e.message); }
+  await refresh();
+}
+
 function renderNeeds() {
   const box = $('needs'); box.replaceChildren();
   const items = S.tasks.filter((t) => t.status === 'awaiting_approval' || t.status === 'needs_user' || (t.status === 'blocked' && !t.blocked_by_dep) || (t.assignee === 'user' && t.status === 'ready'));
   if (!items.length) { box.append(h('div', { class: 'empty' }, 'Nothing waiting for you.')); return; }
+  const waiting = items.filter((t) => t.status === 'awaiting_approval').sort((a, b) => a.id - b.id);
+  if (waiting.length > 1) box.append(h('div', { class: 'acts bulk' }, h('button', { class: 'primary', onclick: () => approveAll(waiting) }, `Approve all ${waiting.length}`)));
   for (const t of items.sort((a, b) => a.priority - b.priority || a.id - b.id)) {
     const kind = t.status === 'awaiting_approval' ? '' : t.assignee === 'user' ? 'you' : 'bad';
     const acts = [];
