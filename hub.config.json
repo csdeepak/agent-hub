@@ -22,7 +22,8 @@
       "kind": "codex",
       "command": "codex-app",
       "concurrency": 2,
-      "runsPerHour": 10
+      "runsPerHour": 10,
+      "codexConfig": { "approval_policy": "never" }
     }
   }
 }
