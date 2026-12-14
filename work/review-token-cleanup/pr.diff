@@ -1,0 +1,59 @@
+diff --git a/lib/watcher.mjs b/lib/watcher.mjs
+index d61d1e0..67ae08d 100644
+--- a/lib/watcher.mjs
++++ b/lib/watcher.mjs
+@@ -67,6 +67,21 @@ export class Watcher {
+       this.store.finishRun(r.id, { outcome: 'stopped', error: 'the hub restarted during this run' });
+       this.log(`recovered run ${r.id} (task #${r.task_id})`);
+     }
++    this.sweepRunTokens();
++  }
++
++  /** A run's mcp.json holds its token and is deleted when the run ends; a crash or hard kill skips that, so clear leftovers at start. */
++  sweepRunTokens() {
++    const dir = path.join(this.dataDir, 'runs');
++    let names = [];
++    try { names = fs.readdirSync(dir); } catch { return; }
++    let n = 0;
++    for (const d of names) {
++      if (this.procs.has(Number(d))) continue;
++      const f = path.join(dir, d, 'mcp.json');
++      try { if (fs.existsSync(f)) { fs.rmSync(f, { force: true }); n++; } } catch { /* ignore */ }
++    }
++    if (n) this.log(`removed ${n} leftover tool-server config file(s) from earlier runs`);
+   }
+ 
+   poke() { setImmediate(() => this.tick()); }
+diff --git a/test/run-tests.mjs b/test/run-tests.mjs
+index 8484cac..fce22ba 100644
+--- a/test/run-tests.mjs
++++ b/test/run-tests.mjs
+@@ -536,6 +536,8 @@ T('ST-12', 'process churn leaves nothing behind', async (t) => {
+   const h = await t.hub({ agents: fakeAgents({ claude: { concurrency: 3 }, codex: { concurrency: 3 } }) }).start({ tick: 250 });
+   const ids = []; for (let i = 0; i < N(100, 5000); i++) ids.push(h.add({ assignee: i % 2 ? 'codex' : 'claude', scenario: 'ok:20' }).id);
+   for (const id of ids) await h.status(id, 'done', 600000);
++  // A task is done when the agent's final update lands; its run (and mcp.json) ends when the process exits just after.
++  await h.until(() => !h.store.activeRuns().length, 60000, 'last runs to exit');
+   const left = fs.readdirSync(path.join(h.data, 'runs')).filter((d) => fs.existsSync(path.join(h.data, 'runs', d, 'mcp.json')));
+   t.eq(left.length, 0, 'mcp.json files with tokens left behind');
+ });
+@@ -551,7 +553,19 @@ T('XT-01', 'hub hard-killed repeatedly during a graph', async (t) => {
+     await h.start({ tick: 250 });
+   }
+   for (const id of ids) await h.status(id, 'done', 600000);
++  await h.until(() => !h.store.activeRuns().length, 60000, 'last runs to exit');
++  const left = fs.readdirSync(path.join(h.data, 'runs')).filter((d) => fs.existsSync(path.join(h.data, 'runs', d, 'mcp.json')));
++  t.eq(left.length, 0, `mcp.json files with tokens left behind after the hard kills (runs ${left.join(', ')})`);
+ }, { skip: ['INV-12'] });
++T('XT-01b', 'token files left by a crash are removed when the hub starts', async (t) => {
++  const h = t.hub();
++  const runDir = (id) => path.join(h.data, 'runs', String(id));
++  for (const id of [7, 8]) { fs.mkdirSync(runDir(id), { recursive: true }); fs.writeFileSync(path.join(runDir(id), 'mcp.json'), '{"mcpServers":{}}'); fs.writeFileSync(path.join(runDir(id), 'stderr.txt'), 'kept'); }
++  await h.start();
++  await h.until(() => [7, 8].every((id) => !fs.existsSync(path.join(runDir(id), 'mcp.json'))), 10000, 'leftover mcp.json removed');
++  t.ok(fs.existsSync(path.join(runDir(7), 'stderr.txt')), 'other run files must be kept');
++  await h.until(() => /removed 2 leftover/.test(h.output), 5000, 'sweep logged');
++});
+ T('XT-02', 'agent killed mid-run is retried', async (t) => {
+   const h = await t.hub().start();
+   const a = h.add({ scenario: 'slow:4000' });

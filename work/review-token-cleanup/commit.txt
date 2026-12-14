@@ -1,0 +1,20 @@
+db358b2 Clear leftover run token files; fix ST-12 timing
+
+ST-12 failed intermittently (4 of 5 runs on main): it looked for
+leftover mcp.json files as soon as every task was done, but a task is
+done when the agent's final update lands and its mcp.json is deleted
+when the process exits a moment later. The test now waits for the last
+runs to exit; it passed 12 of 12 runs.
+
+A hub that is killed outright never reaches Watcher.end(), so those
+runs' mcp.json files (which hold run tokens) stayed on disk. The
+watcher now removes leftover mcp.json files at start, skipping runs it
+is running. Tokens of ended runs were already refused; this keeps them
+off the disk too.
+
+Tests: new XT-01b plants leftover files and checks they are removed
+and other run files kept (fails without the sweep); XT-01 now also
+checks no token files remain after repeated hard kills.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
