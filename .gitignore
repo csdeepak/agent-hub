@@ -1,6 +1,16 @@
-# Runtime state: the hub database, run logs, backups and the agents' work folders
+# Runtime state: the hub database, run logs and backups
 data/
-work/
+
+# The agents' task folders under work/ are runtime state too. The project folders listed here are
+# kept in git; each one's own .gitignore keeps out its secrets, environments and downloaded tools.
+work/*
+!work/AGENTS.md
+!work/CLAUDE.md
+!work/content-system/
+!work/_pipeline/
+!work/content-pipeline/
+!work/agent-hub-video/
+!work/review-token-cleanup/
 
 # Test output
 test/results/
