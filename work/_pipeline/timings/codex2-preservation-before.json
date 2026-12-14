@@ -1,0 +1,50 @@
+[
+    {
+        "Path":  "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\hf.mjs",
+        "Hash":  "DB4B97738F4BBA68A463DDB5FE0BA1322BAFF802D47B6FB9CEE7F8E075A7DBFC"
+    },
+    {
+        "Path":  "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\short-01\\index.html",
+        "Hash":  "E83DC2393E22475D7F1E06A58BD09B9DABFA191FDD2F352ED136B1A3B73750DF"
+    },
+    {
+        "Path":  "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\short-01\\assets\\captions.aligned.json",
+        "Hash":  "5FFEBCFE20652836FB146C4E3B4D2F7AB32CA2A389F381ABA5AE89FC1A13C881"
+    },
+    {
+        "Path":  "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\short-01\\assets\\captions.js",
+        "Hash":  "58F6190CAB29E83E9F4AD69E4C6F2C1BE6DC50DD372FC415DD431A8359D2B1D7"
+    },
+    {
+        "Path":  "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\short-01\\assets\\gsap.min.js",
+        "Hash":  "92BB9A96476F983D212A2BC4F54C889039C1696DD4461D40A736860938570FBB"
+    },
+    {
+        "Path":  "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\short-01\\assets\\pop.wav",
+        "Hash":  "84D60C85D94709AEA233FA0A3B5DF3F42434B1C96EE18DD61021AB409B974374"
+    },
+    {
+        "Path":  "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\short-01\\assets\\transcript.json",
+        "Hash":  "FE8D354A3A7A18FCF99785A6D91FB5166407FD9E29471E2539282F9807308ACF"
+    },
+    {
+        "Path":  "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\short-01\\assets\\voice.wav",
+        "Hash":  "2CE3BAC2BE1023171F971040C31CFCD536F63793154BB45C244F79ABF70EFA6C"
+    },
+    {
+        "Path":  "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\short-01\\renders\\claude-launcher-test.mp4",
+        "Hash":  "6A5B9184740827B3CD8D0B3EF0550EB114BBDA913F8BD6C44E3C45A5D9596B2C"
+    },
+    {
+        "Path":  "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\short-01\\renders\\loudnorm-pass1.json",
+        "Hash":  "7B6E645CC25BC8B0485DED18CB615F6F74A0E7048D015E9A5ADB4526D7995B80"
+    },
+    {
+        "Path":  "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\short-01\\renders\\short-01-final.mp4",
+        "Hash":  "DEED99FBEF169B7BCE3424C334F1DA30ED6A246C173EB4D12B21A3C117CA5F55"
+    },
+    {
+        "Path":  "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\short-01\\renders\\short-01.mp4",
+        "Hash":  "619049CFA862A096668ECCF6717180E29310A6DD54510E3CC286B8E438C682DF"
+    }
+]

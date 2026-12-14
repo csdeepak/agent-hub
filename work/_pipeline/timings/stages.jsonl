@@ -1,0 +1,21 @@
+{"stage":"tts-warm","seconds":29.7,"exit":0,"freeAtStartGB":3.57,"lowestFreeGB":2.57,"extraUsedGB":1,"totalGB":15.3,"at":"2026-12-08T22:45:34.575Z"}
+{"stage":"check-1","seconds":17.4,"exit":1,"freeAtStartGB":3.39,"lowestFreeGB":2.34,"extraUsedGB":1.05,"totalGB":15.3,"at":"2026-12-08T22:47:37.597Z"}
+{"stage":"check-2","seconds":0.8,"exit":2,"freeAtStartGB":3.77,"lowestFreeGB":3.73,"extraUsedGB":0.03,"totalGB":15.3,"at":"2026-12-08T22:48:35.310Z"}
+{"stage":"check-shorts","seconds":13.7,"exit":0,"freeAtStartGB":4.05,"lowestFreeGB":2.7,"extraUsedGB":1.34,"totalGB":15.3,"at":"2026-12-08T22:48:57.398Z"}
+{"stage":"check-reels","seconds":16.3,"exit":0,"freeAtStartGB":3.85,"lowestFreeGB":2.53,"extraUsedGB":1.32,"totalGB":15.3,"at":"2026-12-08T22:49:13.899Z"}
+{"stage":"transcribe","seconds":12.6,"exit":0,"freeAtStartGB":3.76,"lowestFreeGB":2.54,"extraUsedGB":1.22,"totalGB":15.3,"at":"2026-12-08T22:49:33.322Z"}
+{"stage":"check-shorts-2","seconds":32.7,"exit":0,"freeAtStartGB":3.04,"lowestFreeGB":2.22,"extraUsedGB":0.82,"totalGB":15.3,"at":"2026-12-08T22:52:15.507Z"}
+{"stage":"check-reels-2","seconds":35.8,"exit":0,"freeAtStartGB":3.67,"lowestFreeGB":2.04,"extraUsedGB":1.63,"totalGB":15.3,"at":"2026-12-08T22:52:51.431Z"}
+{"stage":"snapshot","seconds":23.5,"exit":0,"freeAtStartGB":3.28,"lowestFreeGB":2.64,"extraUsedGB":0.64,"totalGB":15.3,"at":"2026-12-08T22:53:25.785Z"}
+{"stage":"render","seconds":98.9,"exit":0,"freeAtStartGB":3.26,"lowestFreeGB":1.62,"extraUsedGB":1.64,"totalGB":15.3,"at":"2026-12-08T22:55:18.120Z"}
+{"stage":"master-audio","seconds":6.3,"exit":0,"note":"two-pass loudnorm to -14 LUFS, TP -1.5, video copied","at":"2026-12-08T22:57:00Z"}
+{"stage":"codex-doctor","seconds":4.7,"exit":0,"freeAtStartGB":3.62,"lowestFreeGB":3.4,"extraUsedGB":0.22,"totalGB":15.3,"at":"2026-12-08T22:58:51.181Z"}
+{"stage":"codex-doctor","seconds":3.5,"exit":0,"freeAtStartGB":3.64,"lowestFreeGB":3.48,"extraUsedGB":0.15,"totalGB":15.3,"at":"2026-12-08T22:59:02.769Z"}
+{"stage":"codex-check","seconds":71.1,"exit":1,"freeAtStartGB":3.83,"lowestFreeGB":3.64,"extraUsedGB":0.18,"totalGB":15.3,"at":"2026-12-08T23:00:22.582Z"}
+{"stage":"codex-render","seconds":4,"exit":1,"freeAtStartGB":3.64,"lowestFreeGB":3.4,"extraUsedGB":0.24,"totalGB":15.3,"at":"2026-12-08T23:00:47.972Z"}
+{"stage":"codex-ffprobe","seconds":0.1,"exit":1,"freeAtStartGB":3.43,"lowestFreeGB":3.43,"extraUsedGB":0,"totalGB":15.3,"at":"2026-12-08T23:01:45.282Z"}
+{"stage":"launcher-doctor","seconds":4,"exit":0,"freeAtStartGB":3.02,"lowestFreeGB":2.93,"extraUsedGB":0.1,"totalGB":15.3,"at":"2026-12-08T23:08:54.456Z"}
+{"stage":"launcher-check","seconds":19.1,"exit":0,"freeAtStartGB":3.25,"lowestFreeGB":2.4,"extraUsedGB":0.85,"totalGB":15.3,"at":"2026-12-08T23:09:13.782Z"}
+{"stage":"launcher-render6","seconds":35,"exit":0,"freeAtStartGB":3.72,"lowestFreeGB":2.24,"extraUsedGB":1.48,"totalGB":15.3,"at":"2026-12-08T23:09:52.840Z"}
+{"stage":"codex2-doctor","seconds":3.1,"exit":0,"freeAtStartGB":3.56,"lowestFreeGB":3.23,"extraUsedGB":0.34,"totalGB":15.3,"at":"2026-12-08T23:11:15.019Z"}
+{"stage":"codex2-check","seconds":36,"exit":1,"freeAtStartGB":3.51,"lowestFreeGB":3.18,"extraUsedGB":0.33,"totalGB":15.3,"at":"2026-12-08T23:11:56.278Z"}
