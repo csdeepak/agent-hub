@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "historyId": "259fd866-2f87-4918-9eed-903488c2d130",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013",
+      "content": "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\.hf-cache\\history\\259fd866-2f87-4918-9eed-903488c2d130\\blobs\\97\\97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013"
+    },
+    "CLAUDE.md": {
+      "hash": "97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013",
+      "content": "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\.hf-cache\\history\\259fd866-2f87-4918-9eed-903488c2d130\\blobs\\97\\97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013"
+    },
+    "assets/captions.aligned.json": {
+      "hash": "5ffebcfe20652836fb146c4e3b4d2f7ab32ca2a389f381aba5ae89fc1a13c881",
+      "content": "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\.hf-cache\\history\\259fd866-2f87-4918-9eed-903488c2d130\\blobs\\5f\\5ffebcfe20652836fb146c4e3b4d2f7ab32ca2a389f381aba5ae89fc1a13c881"
+    },
+    "assets/captions.js": {
+      "hash": "58f6190cab29e83e9f4ad69e4c6f2c1be6dc50dd372fc415dd431a8359d2b1d7",
+      "content": "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\.hf-cache\\history\\259fd866-2f87-4918-9eed-903488c2d130\\blobs\\58\\58f6190cab29e83e9f4ad69e4c6f2c1be6dc50dd372fc415dd431a8359d2b1d7"
+    },
+    "assets/gsap.min.js": {
+      "hash": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+      "content": "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\.hf-cache\\history\\259fd866-2f87-4918-9eed-903488c2d130\\blobs\\92\\92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+    },
+    "assets/pop.wav": {
+      "hash": "84d60c85d94709aea233fa0a3b5df3f42434b1c96ee18dd61021ab409b974374",
+      "content": "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\.hf-cache\\history\\259fd866-2f87-4918-9eed-903488c2d130\\blobs\\84\\84d60c85d94709aea233fa0a3b5df3f42434b1c96ee18dd61021ab409b974374"
+    },
+    "assets/transcript.json": {
+      "hash": "fe8d354a3a7a18fcf99785a6d91fb5166407fd9e29471e2539282f9807308acf",
+      "content": "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\.hf-cache\\history\\259fd866-2f87-4918-9eed-903488c2d130\\blobs\\fe\\fe8d354a3a7a18fcf99785a6d91fb5166407fd9e29471e2539282f9807308acf"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\.hf-cache\\history\\259fd866-2f87-4918-9eed-903488c2d130\\blobs\\53\\53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "e83dc2393e22475d7f1e06a58bd09b9dabfa191fdd2f352ed136b1a3b73750df",
+      "content": "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\.hf-cache\\history\\259fd866-2f87-4918-9eed-903488c2d130\\blobs\\e8\\e83dc2393e22475d7f1e06a58bd09b9dabfa191fdd2f352ed136b1a3b73750df"
+    },
+    "meta.json": {
+      "hash": "0fdc6f06ac70becca1615632aa6b1f80fb161a7d6529ce6a40c9313a937e019d",
+      "content": "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\.hf-cache\\history\\259fd866-2f87-4918-9eed-903488c2d130\\blobs\\0f\\0fdc6f06ac70becca1615632aa6b1f80fb161a7d6529ce6a40c9313a937e019d"
+    },
+    "package.json": {
+      "hash": "f800cab873d13a6591b91a18baab9f701090d6998bd6c693c66899561d9e8668",
+      "content": "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\.hf-cache\\history\\259fd866-2f87-4918-9eed-903488c2d130\\blobs\\f8\\f800cab873d13a6591b91a18baab9f701090d6998bd6c693c66899561d9e8668"
+    },
+    "script.txt": {
+      "hash": "b83177b5cf7b239803db245a6772ed5ebd63d1acb4bf45584da693221cb611a1",
+      "content": "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\.hf-cache\\history\\259fd866-2f87-4918-9eed-903488c2d130\\blobs\\b8\\b83177b5cf7b239803db245a6772ed5ebd63d1acb4bf45584da693221cb611a1"
+    },
+    "assets/voice.wav": {
+      "hash": "2ce3bac2be1023171f971040c31cfcd536f63793154bb45c244f79abf70efa6c",
+      "content": "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\.hf-cache\\history\\259fd866-2f87-4918-9eed-903488c2d130\\blobs\\2c\\2ce3bac2be1023171f971040c31cfcd536f63793154bb45c244f79abf70efa6c"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "ea4a2093-4a00-48ec-ae8d-649223920be9"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "id": "22a349e7-b6aa-4e1b-b066-6446cf830fa2",
+        "scope": "project",
+        "report": "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\short-01\\.hyperframes\\artifacts\\checks\\22a349e7-b6aa-4e1b-b066-6446cf830fa2.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": false,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796770057121,
+        "contentHash": "975d591580a1be1911b7002bce49e42b74a95ecf08f2bd6e7f65074b2f4b865a",
+        "revision": null,
+        "inputFingerprint": "36817c506ad304eb3a8ec33ead64757aa75a437aa02e734b6723505d5845162f",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "id": "bed6a088-1ba3-484a-92cb-b3cd26cfa90e",
+        "scope": "project",
+        "report": "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\short-01\\.hyperframes\\artifacts\\checks\\bed6a088-1ba3-484a-92cb-b3cd26cfa90e.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": false,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796771353126,
+        "contentHash": "5411f2bf9b993f142680f27a3bf7c3790953147a6674c282c26d7dda00d648d3",
+        "revision": null,
+        "inputFingerprint": "e54848ab0e88b9e4a03c3fcec77bee8bac0164b20ad3d146c9fbf1e6f2482f39",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "id": "ea4a2093-4a00-48ec-ae8d-649223920be9",
+        "scope": "project",
+        "report": "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\short-01\\.hyperframes\\artifacts\\checks\\ea4a2093-4a00-48ec-ae8d-649223920be9.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": true,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": false,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796771516211,
+        "contentHash": "780eb6cea26a616ec2c0e6a4f4eeab67c7fc132c675fc9420f3b79e265530644",
+        "revision": null,
+        "inputFingerprint": "e54848ab0e88b9e4a03c3fcec77bee8bac0164b20ad3d146c9fbf1e6f2482f39",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "edb8f0a2-5cc5-4cba-a6d3-08a946bb5b41",
+      "completedAt": 1796771392662,
+      "output": "C:\\Users\\csdee\\PESU\\agent-hub\\work\\_pipeline\\short-01\\renders\\claude-launcher-test.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": [
+      "f3c21014-a673-44d8-9c1f-a258fb35cc56"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

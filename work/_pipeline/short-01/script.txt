@@ -1,0 +1,7 @@
+You can find one name among a million in about twenty guesses. Here's how.
+Binary search needs sorted data. Start in the middle. Is your target bigger or smaller? Throw away the half where it can't be. One guess, and half the list is gone.
+Do it again. A million becomes five hundred thousand. Then two hundred fifty thousand. Then about a hundred and twenty-five thousand.
+Every step cuts what's left in half. So the number of steps is log base two of n. For a million items, that's about twenty. For a billion, only thirty.
+Checking one by one could take a million guesses.
+The catch: the data has to stay sorted, and sorting costs time. So binary search shines when you search the same data many times.
+Follow for one computer science idea a day.
