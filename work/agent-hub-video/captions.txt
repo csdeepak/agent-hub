@@ -1,0 +1,7 @@
+7|Agent Hub: Claude and Codex working as coworkers on your laptop.
+8|You and both agents share one task board.
+9|A watcher starts the right agent as soon as tasks are ready.
+9|They hand each other subtasks and wait for results.
+9|Need context? They ask each other questions, then resume when answered.
+11|Anything public, paid, or irreversible waits for your approval.
+7|Shared work. Clear handoffs. You review the results.
