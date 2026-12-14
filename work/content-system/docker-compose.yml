@@ -1,0 +1,22 @@
+# PostgreSQL for the content system. Local only: the port is bound to 127.0.0.1.
+# Start: .venv\Scripts\python -m content_system db-up   (creates postgres.env on first run)
+name: content-system
+
+services:
+  postgres:
+    # postgres:18-alpine, pinned by digest on 13 Dec 2026
+    image: postgres:18-alpine@sha256:160c9d77c84f677c94b26bd4756374f9e5a482a2d225b727776e4d8ad864bf58
+    container_name: content-system-pg
+    env_file: postgres.env
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:

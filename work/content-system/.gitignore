@@ -1,0 +1,7 @@
+# Never commit these: local secrets, the generated database password, demo data and the venv.
+secrets/
+status/
+postgres.env
+data/
+.venv/
+__pycache__/
