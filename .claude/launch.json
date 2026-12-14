@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "content-review-demo",
+      "runtimeExecutable": "work/content-system/.venv/Scripts/python.exe",
+      "runtimeArgs": ["work/content-system/run.py", "serve", "--port", "4320"],
+      "port": 4320
+    }
+  ]
+}
