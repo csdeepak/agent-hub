@@ -1,0 +1,7 @@
+# Downloaded or generated: npm install, the Python venv, the headless Chrome download and HyperFrames' caches.
+node_modules/
+.venv/
+tools/
+.hf-cache/
+.hf-tmp/
+__pycache__/
